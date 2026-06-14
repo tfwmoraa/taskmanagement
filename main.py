@@ -1,9 +1,10 @@
-from task_manager.task_utils import (
+from task_manager.task_manager import (
     add_task,
     mark_task_as_complete,
     view_pending_tasks,
     calculate_progress
 )
+
 
 def main():
     while True:
@@ -38,6 +39,7 @@ def main():
 
         else:
             print("Invalid choice. Please try again.")
+
 
 if __name__ == "__main__":
     main()

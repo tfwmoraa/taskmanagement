@@ -6,12 +6,13 @@ from task_manager.validation import (
 
 tasks = []
 
+
 def add_task(title, description, due_date):
-    if (
+    try:
         validate_task_title(title)
-        and validate_task_description(description)
-        and validate_due_date(due_date)
-    ):
+        validate_task_description(description)
+        validate_due_date(due_date)
+
         task = {
             "title": title,
             "description": description,
@@ -20,15 +21,19 @@ def add_task(title, description, due_date):
         }
 
         tasks.append(task)
-        print("Task added successfully")
+        print("Task added successfully!")
 
-def mark_task_as_complete(index, tasks=tasks):
+    except ValueError as e:
+        print(e)
+
+
+def mark_task_as_complete(index):
     if 0 <= index < len(tasks):
         tasks[index]["completed"] = True
+        print("Task marked as complete!")
 
-    print("Task marked as complete")
 
-def view_pending_tasks(tasks=tasks):
+def view_pending_tasks():
     pending_tasks = [task for task in tasks if not task["completed"]]
 
     if len(pending_tasks) == 0:
@@ -37,12 +42,13 @@ def view_pending_tasks(tasks=tasks):
         for task in pending_tasks:
             print(task)
 
-def calculate_progress(tasks=tasks):
+
+def calculate_progress():
     if len(tasks) == 0:
         return 0
 
-    completed = len(
+    completed_tasks = len(
         [task for task in tasks if task["completed"]]
     )
 
-    return (completed / len(tasks)) * 100
+    return (completed_tasks / len(tasks)) * 100
