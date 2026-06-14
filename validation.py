@@ -18,4 +18,4 @@ def validate_due_date(due_date):
         return True
     except ValueError:
         print("Invalid due date")
-        return False
+        return Falseo
